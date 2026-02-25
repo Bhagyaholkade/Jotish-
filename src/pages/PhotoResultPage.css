@@ -1,0 +1,129 @@
+/* ══════════════════════════════════
+   PHOTO RESULT PAGE
+══════════════════════════════════ */
+
+.photo-container {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  animation: fadeUp 0.4s ease both;
+}
+
+.photo-title {
+  font-family: 'Cinzel', serif;
+  color: #fff;
+  font-size: 1.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  margin: 0 0 1.5rem 0;
+}
+
+.photo-title span { color: #d4af37; }
+
+.photo-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(212,175,55,0.12);
+  border-radius: 18px;
+  overflow: hidden;
+  box-shadow: 0 4px 40px rgba(0,0,0,0.35);
+}
+
+.photo-wrapper {
+  width: 100%;
+  background: #000;
+  position: relative;
+}
+
+.photo-wrapper::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, transparent 70%, rgba(13,7,32,0.4) 100%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.captured-img {
+  width: 100%;
+  display: block;
+  max-height: 520px;
+  object-fit: contain;
+}
+
+.photo-actions {
+  display: flex;
+  gap: 0.75rem;
+  padding: 1.3rem 1.5rem;
+  flex-wrap: wrap;
+  background: rgba(212,175,55,0.03);
+  border-top: 1px solid rgba(212,175,55,0.1);
+}
+
+.btn-download {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.6rem 1.2rem;
+  background: linear-gradient(135deg, #d4af37 0%, #f0d060 50%, #d4af37 100%);
+  background-size: 200% auto;
+  color: #0d0720;
+  border: none;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  transition: all 0.2s;
+}
+
+.btn-download:hover {
+  background-position: right center;
+  box-shadow: 0 4px 16px rgba(212,175,55,0.4);
+}
+
+.btn-retake {
+  padding: 0.6rem 1.2rem;
+  background: transparent;
+  border: 1px solid rgba(212,175,55,0.25);
+  color: rgba(212,175,55,0.75);
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.btn-retake:hover {
+  background: rgba(212,175,55,0.07);
+  border-color: #d4af37;
+  color: #d4af37;
+}
+
+.btn-back-list {
+  padding: 0.6rem 1.2rem;
+  background: transparent;
+  border: 1px solid rgba(255,255,255,0.1);
+  color: rgba(255,255,255,0.5);
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 0.88rem;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.btn-back-list:hover {
+  background: rgba(255,255,255,0.05);
+  color: rgba(255,255,255,0.8);
+}
+
+.no-photo {
+  text-align: center;
+  padding: 4rem 2rem;
+  color: rgba(255,255,255,0.3);
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+  align-items: center;
+  border: 1px dashed rgba(212,175,55,0.12);
+  border-radius: 18px;
+}

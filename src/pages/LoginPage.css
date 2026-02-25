@@ -1,0 +1,324 @@
+/* ══════════════════════════════════════
+   LOGIN PAGE  —  Cosmic Split Layout
+══════════════════════════════════════ */
+
+.login-bg {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: #0d0720;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ── Left panel: decorative ── */
+.login-left {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem;
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 40%, rgba(212,175,55,0.18) 0%, transparent 70%),
+    linear-gradient(160deg, #1a0e35 0%, #0d0720 100%);
+  overflow: hidden;
+}
+
+/* zodiac ring */
+.zodiac-ring {
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  border: 2px solid rgba(212,175,55,0.25);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: float 6s ease-in-out infinite;
+}
+
+.zodiac-ring::before {
+  content: '';
+  position: absolute;
+  inset: -20px;
+  border-radius: 50%;
+  border: 1px dashed rgba(212,175,55,0.12);
+}
+
+.zodiac-ring::after {
+  content: '';
+  position: absolute;
+  inset: 20px;
+  border-radius: 50%;
+  border: 1px solid rgba(212,175,55,0.1);
+  background: radial-gradient(ellipse, rgba(212,175,55,0.06) 0%, transparent 70%);
+}
+
+.zodiac-center {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.zodiac-symbol {
+  font-size: 5rem;
+  line-height: 1;
+  filter: drop-shadow(0 0 20px rgba(212,175,55,0.6));
+  animation: pulse-ring 3s ease-in-out infinite;
+}
+
+.zodiac-label {
+  font-family: 'Cinzel', serif;
+  color: var(--gold);
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  margin-top: 0.5rem;
+  opacity: 0.8;
+}
+
+/* stars */
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: #d4af37;
+}
+
+.login-tagline {
+  position: absolute;
+  bottom: 3rem;
+  text-align: center;
+  padding: 0 2rem;
+}
+
+.login-tagline h2 {
+  font-family: 'Cinzel', serif;
+  color: var(--gold-light);
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 0.6rem;
+}
+
+.login-tagline p {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+/* ── Right panel: form ── */
+.login-right {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background: rgba(0,0,0,0.25);
+  backdrop-filter: blur(4px);
+  border-left: 1px solid rgba(212,175,55,0.1);
+}
+
+.login-card {
+  width: 100%;
+  max-width: 400px;
+  animation: fadeUp 0.6s ease both;
+}
+
+/* brand */
+.login-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 0.5rem;
+}
+
+.brand-icon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #d4af37, #a8860a);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  box-shadow: 0 4px 20px rgba(212,175,55,0.4);
+  flex-shrink: 0;
+}
+
+.brand-name {
+  font-family: 'Cinzel', serif;
+  color: #fff;
+  font-size: 1.9rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+}
+
+.brand-name span {
+  color: var(--gold);
+}
+
+.login-subtitle {
+  color: var(--text-muted);
+  font-size: 0.88rem;
+  margin: 0.3rem 0 2rem 0;
+  padding-left: 0.1rem;
+}
+
+/* form */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.field-group label {
+  color: rgba(212,175,55,0.8);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+}
+
+.input-wrap {
+  position: relative;
+}
+
+.input-icon {
+  position: absolute;
+  left: 0.9rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: rgba(212,175,55,0.45);
+  font-size: 1rem;
+  pointer-events: none;
+}
+
+.field-group input {
+  width: 100%;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(212,175,55,0.2);
+  border-radius: 10px;
+  padding: 0.75rem 1rem 0.75rem 2.5rem;
+  color: #fff;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.field-group input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 3px rgba(212,175,55,0.12);
+}
+
+.field-group input::placeholder {
+  color: rgba(255,255,255,0.2);
+}
+
+.login-error {
+  color: #ff8a8a;
+  font-size: 0.84rem;
+  text-align: center;
+  padding: 0.55rem 0.8rem;
+  background: rgba(255,100,100,0.1);
+  border: 1px solid rgba(255,100,100,0.2);
+  border-radius: 8px;
+  margin: 0;
+}
+
+/* CTA button */
+.btn-primary {
+  background: linear-gradient(135deg, #d4af37 0%, #f0d060 50%, #d4af37 100%);
+  background-size: 200% auto;
+  color: #0d0720;
+  border: none;
+  border-radius: 10px;
+  padding: 0.9rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transition: background-position 0.4s, transform 0.15s, box-shadow 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  margin-top: 0.4rem;
+  box-shadow: 0 4px 20px rgba(212,175,55,0.35);
+}
+
+.btn-primary:hover:not(:disabled) {
+  background-position: right center;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 30px rgba(212,175,55,0.5);
+}
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(13,7,32,0.3);
+  border-top-color: #0d0720;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+/* divider */
+.login-divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.5rem;
+}
+
+.login-divider::before,
+.login-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(212,175,55,0.15);
+}
+
+.login-divider span {
+  color: var(--text-muted);
+  font-size: 0.75rem;
+}
+
+.login-hint {
+  color: rgba(212,175,55,0.4);
+  font-size: 0.78rem;
+  text-align: center;
+  margin: 0.75rem 0 0 0;
+  font-family: 'Cinzel', serif;
+  letter-spacing: 0.04em;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+  .login-bg {
+    grid-template-columns: 1fr;
+  }
+  .login-left {
+    display: none;
+  }
+  .login-right {
+    border-left: none;
+    padding: 2rem 1.5rem;
+    background: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(212,175,55,0.1) 0%, transparent 60%),
+                linear-gradient(160deg, #1a0e35 0%, #0d0720 100%);
+  }
+}

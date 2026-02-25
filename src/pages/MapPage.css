@@ -1,0 +1,111 @@
+/* ══════════════════════════════════
+   MAP PAGE
+══════════════════════════════════ */
+
+.map-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+  animation: fadeUp 0.4s ease both;
+}
+
+.map-header { margin-bottom: 1.5rem; }
+
+.map-header h2 {
+  font-family: 'Cinzel', serif;
+  color: #fff;
+  font-size: 1.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.map-header h2 span { color: #d4af37; }
+
+.map-header p {
+  color: rgba(255,255,255,0.35);
+  margin-top: 0.3rem;
+  font-size: 0.88rem;
+}
+
+.map-layout {
+  display: grid;
+  grid-template-columns: 1fr 230px;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (max-width: 700px) { .map-layout { grid-template-columns: 1fr; } }
+
+.map-wrapper {
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid rgba(212,175,55,0.12);
+  box-shadow: 0 4px 30px rgba(0,0,0,0.3);
+}
+
+.city-list {
+  background: rgba(255,255,255,0.025);
+  border: 1px solid rgba(212,175,55,0.1);
+  border-radius: 16px;
+  padding: 1rem;
+  max-height: 520px;
+  overflow-y: auto;
+}
+
+.city-list h4 {
+  font-family: 'Cinzel', serif;
+  color: rgba(212,175,55,0.6);
+  margin: 0 0 0.8rem 0;
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid rgba(212,175,55,0.1);
+}
+
+.city-item {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.5rem 0.3rem;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+  transition: background 0.15s;
+  border-radius: 6px;
+}
+
+.city-item:last-child { border-bottom: none; }
+.city-item:hover { background: rgba(212,175,55,0.04); }
+
+.city-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  background: #d4af37;
+  flex-shrink: 0;
+  box-shadow: 0 0 6px rgba(212,175,55,0.5);
+}
+
+.city-name {
+  color: rgba(255,255,255,0.7);
+  font-size: 0.83rem;
+  display: block;
+}
+
+.city-count {
+  color: rgba(212,175,55,0.45);
+  font-size: 0.72rem;
+  display: block;
+}
+
+.no-city, .no-match {
+  background: rgba(255,255,255,0.02);
+  border: 1px dashed rgba(212,175,55,0.15);
+  border-radius: 14px;
+  padding: 3rem;
+  text-align: center;
+  color: rgba(255,255,255,0.35);
+}
+
+.popup-content strong {
+  color: #333;
+  font-size: 0.95rem;
+}
